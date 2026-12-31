@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omar Hub — بوابة عمر</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 16px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .top {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0; font-size: 1.5rem; }
+    button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .search-box {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    input {
+      flex: 1;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+    .search-box button {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      font-weight: 700;
+      padding: 0 20px;
+    }
+    .grid {
+      width: 100%;
+      max-width: 780px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+    }
+    a.card {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    a.card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .card span { color: var(--muted); font-size: 0.85rem; }
+    footer {
+      margin-top: auto;
+      padding-top: 32px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h1>Omar Hub</h1>
+    <button id="themeBtn" type="button">الوضع النهاري</button>
+  </div>
+
+  <form class="search-box" id="searchForm">
+    <input id="q" type="search" placeholder="ابحث في جوجل..." required />
+    <button type="submit">بحث</button>
+  </form>
+
+  <div class="grid">
+    <a class="card" href="https://www.youtube.com" target="_blank" rel="noopener">
+      <strong>YouTube</strong>
+      <span>قناتك والفيديوهات</span>
+    </a>
+    <a class="card" href="https://my.konami.net" target="_blank" rel="noopener">
+      <strong>My KONAMI</strong>
+      <span>حساب eFootball</span>
+    </a>
+    <a class="card" href="https://www.google.com/search?q=مباريات+اليوم" target="_blank" rel="noopener">
+      <strong>مباريات اليوم</strong>
+      <span>جدول ونتائج الكورة</span>
+    </a>
+    <a class="card" href="https://www.google.com/search?q=eFootball+packs" target="_blank" rel="noopener">
+      <strong>eFootball Packs</strong>
+      <span>أحدث الباكات</span>
+    </a>
+  </div>
+
+  <footer>تم الإنشاء بواسطة عمر أحمد</footer>
+
+  <script>
+    const btn = document.getElementById("themeBtn");
+    const saved = localStorage.getItem("omar_theme");
+    if (saved === "light") {
+      document.body.classList.add("light");
+      btn.textContent = "الوضع الليلي";
+    }
+    btn.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      const isLight = document.body.classList.contains("light");
+      localStorage.setItem("omar_theme", isLight ? "light" : "dark");
+      btn.textContent = isLight ? "الوضع الليلي" : "الوضع النهاري";
+    });
+    document.getElementById("searchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = encodeURIComponent(document.getElementById("q").value.trim());
+      if (q) window.open(`https://www.google.com/search?q=${q}`, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
